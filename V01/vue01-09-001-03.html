@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-HANT-TW">
+
+<head>
+    <meta charset="utf-8">
+    <title>Vue實例的生命週期</title>
+</head>
+
+<body>
+    <!-- Vue實例的掛載點 -->
+    <div id="app">
+        <div>
+            <p @click="fn()">
+                {{ message }}
+            </p>
+        </div>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- Vue實例的程式碼 -->
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    message: 'Vue.js',
+                }
+            },
+            beforeMount() {
+                console.log('在beforeMounted()，this 的值是:', this)
+                console.log('在beforeMount()，this.$el 的值是：', this.$el)
+            },
+            mounted() {
+                console.log('在mounted()，this 的值是：:', this)
+                console.log('在mounted()，this.$el 的值是：', this.$el)
+                this.$el.style.color = 'red'
+            },
+
+            methods: {
+                fn() {
+                    console.log('在methods，this 的值是：', this)
+                    console.log('在methods，this.$el 的值是：', this.$el)
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+
+
+<!-- 
+    `$`this` 是 Vue 元件實例,而 `$el` 是它的根 DOM 元素。
+    `$el` 是 Vue 元件實例的根 DOM 元素,也就是元件渲染結果最外層的那個節點,可以直接用 DOM API 操作。
+    `$el` 是 `#app` 裡面的那個 `<div>`,不是 `#app` 本身。
+    
+    在mounted前後，this的值都一樣可以使用，而`$el` 的值會有所不同。
+    `beforeMount()` 中的 `this.$el` 會是 `undefined`,因為元素要到掛載階段才會建立,所以 `$el` 要在 `mounted()` 之後才能使用。 
+    `mounted()` 中第 35 行 `this.$el.style.color = 'red'` 會把整段文字變成紅色。
+-->
+
+</html>

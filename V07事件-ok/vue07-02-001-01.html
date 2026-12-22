@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-HANT-TW">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vue.js的範本檔</title>
+  </head>
+
+  <body>
+    <!-- Vue實例的掛載點 -->
+    <div id="app">
+      <!-- 一、加上v-model與按鍵事件修飾符號 -->
+      <input
+        type="text"
+        placeholder="按鍵修飾符號.enter"
+        v-model="text"
+        @keyup.enter="enterPressed('按鍵修飾符號.enter')"
+      />
+      <input
+        type="text"
+        placeholder="按鍵修飾符號.13"
+        v-model="text"
+        @keyup.13="enterPressed('按鍵修飾符號.13')"
+      />
+      <input
+        type="text"
+        placeholder="ctrl + alt + a"
+        v-model="text"
+        @keyup.ctrl.alt.a="enterPressed('ctrl + alt + a')"
+      />
+      <input
+        type="text"
+        placeholder="ctrl + alt + 65"
+        v-model="text"
+        @keyup.ctrl.alt.65="enterPressed('ctrl + alt + 65')"
+      />
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- Vue實例的程式碼 -->
+    <script>
+      const app = Vue.createApp({
+        <!-- 二、定義輸入的資料與方法 -->
+        data() {
+          return {
+            text: "",
+          };
+        },
+        methods: {
+          enterPressed(x) {
+            alert(`input text: ${this.text} - 按鍵 ${x} `);
+          },
+        },
+      });
+      app.mount("#app");
+
+      //比較: Vue的按鍵事件與原生JavaScript的按鍵事件阻止方式
+      //use javascript to stop ctrl + u & F12
+      document.onkeydown = function (e) {
+        if (e.keyCode == 17 || e.keyCode == 85 || e.keyCode == 123) {
+          alert("禁止使用 Ctrl + U 或 F12");
+          return false;
+        } else {
+          return true;
+        }
+      };
+    </script>
+  </body>
+</html>

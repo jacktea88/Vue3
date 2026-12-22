@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-HANT-TW">
+
+<head>
+    <meta charset="utf-8">
+    <title>v-for的使用</title>
+</head>
+
+<body>
+    <!-- Vue實例的掛載點 -->
+    <div id="app">
+        <ul>
+            <!-- 一、 只用 v-for 迭代 sections -->
+            <li v-for="section in sections">
+                {{ section }}
+            </li>
+            <!-- 二、 用 v-for 迭代 sections 並取得索引 -->
+            <li v-for="(section, index) in sections">
+                {{ index }} - {{ section }}
+            </li>
+            <!-- 三、 用 v-for 迭代 sections 並取得索引，並加上 key -->
+            <!-- :key="index" 是給 Vue 內部判斷節點身分用的,不會顯示在畫面上,所以不需要也無法在模板中讀取。 -->
+            <li v-for="(section, index) in sections" :key="index">
+                {{ index }} - {{ section }}
+            </li>
+
+        </ul>
+
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- Vue實例的程式碼 -->
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    sections: [
+                        "居家",
+                        "藝術",
+                        "汽車",
+                        "圖書",
+                        "商業",
+                        "流行",
+                        "食品",
+                        "健康",
+                        "雜誌",
+                        "電影",
+                        "政治",
+                        "科學",
+                        "運動",
+                        "科技"
+                    ]
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+
+</html>

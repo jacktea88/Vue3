@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-HANT-TW">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vue.js的範本檔</title>
+  </head>
+
+  <body>
+    <!-- Vue實例的掛載點 -->
+    <div id="app">
+      <div @click.self="upperElement">
+        <a href="http://google.com">
+          預設的行為是前往href指定的網址！
+        </a>
+        <br />
+        <a href="http://google.com">
+          事件修飾符號.prevent
+        </a>
+      </div>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- Vue實例的程式碼 -->
+    <script>
+      const app = Vue.createApp({
+        
+      });
+      app.mount("#app");
+    </script>
+  </body>
+</html>

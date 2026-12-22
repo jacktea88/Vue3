@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-HANT-TW">
+
+<head>
+    <meta charset="utf-8">
+    <title>Vue實例的生命週期</title>
+</head>
+
+<body>
+    <!-- Vue實例的掛載點 -->
+    <div id="app">
+        <input type='text' v-model='message'>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- Vue實例的程式碼 -->
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    message: 'Vue.js漸近式框架！',
+                }
+            },
+            beforeCreate: function () {
+                console.log('1.before created ...', this.companyName)
+            },
+            created: function () {
+                console.log('2.created...', this.companyName)
+            },
+            beforeMount: function () {
+                console.log('3.before mount...', this.companyName)
+            },
+            mounted: function () {
+                console.log('4.mounted....', this.companyName)
+            },
+            beforeUpdate: function () {
+                console.log('5.before update...', this.companyName)
+            },
+            updated: function () {
+                console.log('6.updated....', this.companyName)
+            }
+
+        })
+        // 二、在掛載之前設定全域屬性，在mount時就能取得正確的值
+        // app.config.globalProperties.companyName = 'mount之前：Vue前端框架學習中心'
+        app.mount('#app')
+        // 一、在掛載之後才設定全域屬性，
+        // 在mount時 this.companyName還沒設定，無法取得正確的值
+        // 要在修改輸入之後，觸發 updated 才能取得正確的值
+        app.config.globalProperties.companyName = 'mount之後：Vue前端框架學習中心'
+
+
+    </script>
+</body>
+
+</html>

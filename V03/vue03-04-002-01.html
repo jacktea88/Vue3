@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-HANT-TW">
+
+<head>
+    <meta charset="utf-8">
+    <title>Vue.js的範本檔</title>
+</head>
+
+<body>
+    <!-- Vue實例的掛載點 -->
+    <div id="app">
+        <form>
+            <input type="checkbox" id="ipad" name="ipad" value="40755">
+            <label for="ipad">2022 Apple iPad Pro 12.9吋 128G LTE 太空灰 (MP1X3TA/A)，新臺幣 40,755 元</label><br>
+            <input type="checkbox" id="keyboard" name="keyboard" value="11690">
+            <label for="keyboard">巧控鍵盤，新臺幣 11,690 元</label><br>
+            <input type="checkbox" id="cover" name="cover" value="6890">
+            <label for="cover">鍵盤式聰穎雙面夾，新臺幣 6,890 元</label><br><br>
+            <p>您共選擇了 件商品</p>
+            <p>購物車的商品價格，合計是： 元</p>
+        </form>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- Vue實例的程式碼 -->
+    <script>
+        const app = Vue.createApp({
+
+        })
+        app.mount('#app')
+    </script>
+</body>
+
+</html>

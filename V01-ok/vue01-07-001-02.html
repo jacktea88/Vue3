@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-HANT-TW">
+
+<head>
+    <meta charset="utf-8">
+    <title>Vue.js的範本檔</title>
+</head>
+
+<body>
+    <!-- 一、Vue實例的掛載點 -->
+    <div id='app'>
+        {{ message }}
+    </div>
+
+    <div id='content'>
+        {{ message }}
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        // 二、建立Vue實例並掛載到對應的元素上
+        const app = Vue.createApp({
+            data() {
+                return {
+                    message: "Vue.js 3 by id='app'"
+                }
+            }
+
+        })
+        app.mount('#app')
+        // 三、建立另一個Vue實例並掛載到對應的元素上
+        const content = Vue.createApp({
+            data() {
+                return {
+                    message: "漸進式框架 by id='content'"
+                }
+            }
+
+        })
+        content.mount('#content')
+    </script>
+</body>
+
+</html>

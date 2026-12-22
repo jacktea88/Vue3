@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-HANT-TW">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vue.js的範本檔</title>
+  </head>
+
+  <body>
+    <!-- Vue實例的掛載點 -->
+    <div id="app">
+      姓名：<br />
+      <!-- 一、加上標準@submit行為，先做greeting()才提交表單 -->
+      <form name="frm1" action="hello.html" v-on:submit="greeting()">
+        <input type="text" name="fname" />
+        <input type="submit" value="提交" />
+      </form>
+      <br>
+      <!-- 二、使用.prevent修飾符號，先做greeting1()且不提交表單 -->
+      <form name="frm2" action="hello.html" v-on:submit.prevent="greeting1()">
+        <input type="text" name="fname" />
+        <input type="submit" value="提交" />
+      </form>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- Vue實例的程式碼 -->
+    <script>
+      const app = Vue.createApp({
+        methods: {
+          greeting() {
+            alert("歡迎 " + document.forms["frm1"]["fname"].value + "!");
+          },
+          greeting1() {
+            alert("歡迎 " + document.forms["frm2"]["fname"].value + "!");
+          },
+        },
+      });
+      app.mount("#app");
+    </script>
+  </body>
+</html>

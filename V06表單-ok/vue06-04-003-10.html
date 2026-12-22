@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-HANT-TW">
+  <head>
+    <meta charset="utf-8" />
+    <title>待辦事項</title>
+
+    <!-- Bootstrap 5 使用到的 <link>標籤 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      body {
+        font-family: Microsoft JhengHei;
+      }
+      /* 六、 將bs5預設的浮動設定移除，使輸入框不再向左或向右浮動，而是依照一般文件排列規則定位。*/
+      .form-check .form-check-input {
+        float: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Vue實例的掛載點 -->
+    <div id="app" class="container-fluid mt-2">
+      <div class="container-fluid mt-2">
+        <div class="row">
+          <div class="alert alert-success w-100 text-center" role="alert">
+            待辦事項
+            <!-- 一、顯示待辦事項的數量 -->
+            <span class="badge text-bg-primary">{{ todos.length }}</span>
+          </div>
+        </div>
+        <!-- 二、使用v-for渲染待辦事項，可demo無v-for時的寫法 -->
+        <div v-for="todo in todos" :key="todo.id">
+          <div class="row text-center">
+            <div class="col">
+              <!-- 三、顯示待辦事項的內容 -->
+              <div class="form-check">
+                <!-- 四、綁定v-model & v-bind:id到todo.done & todo.id -->
+                <!-- 九、隱藏勾選框加上visually-hidden-->
+                <input
+                  class="form-check-input visually-hidden"
+                  v-model="todo.done"
+                  type="checkbox"
+                  value=""
+                  :id="todo.id"
+                /><!-- 四、end 綁定v-model & v-bind:id -->
+                <!-- 八、判斷待辦事項是否完成 -->
+                <span v-if="todo.done"
+                  ><i class="fa-solid fa-circle-check"></i
+                ></span>
+                <span v-else>
+                  <i class="fa-solid fa-list-check"></i>
+                </span>
+                <!-- 八、end 判斷待辦事項是否完成 -->
+                <!-- 五、use V-bind:for show all content -->
+                <label class="form-check-label" :for="todo.id">
+                  {{ todo.content}}
+                </label><!-- 五、end -->
+                
+              </div>
+            </div>
+          </div>
+        </div><!-- 二、end -->
+        
+        <hr />
+        <!-- 七、顯示操作的結果 -->
+        {{ todos }}<!-- 七、end -->
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 使用到的 <script>標籤 -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- Vue實例的程式碼 -->
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            todos: [
+              {
+                id: "1",
+                content: "參加大數據研討會",
+                done: false,
+              },
+              {
+                id: "2",
+                content: "前往好友五十大壽",
+                done: false,
+              },
+              {
+                id: "3",
+                content: "擔任 Vue前端講師",
+                done: true,
+              },
+            ],
+          };
+        },
+      });
+      app.mount("#app");
+    </script>
+  </body>
+</html>

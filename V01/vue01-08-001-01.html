@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-HANT-TW">
+
+<head>
+    <meta charset="utf-8">
+    <title>Vue.js的範本檔</title>
+</head>
+
+<body>
+    <!-- Vue實例的掛載點 -->
+    <div id='app'>
+        <!-- 一、直接使用 Mustache 語法顯示訊息： -->
+
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    message: '請參閱 <a href="https://vuejs.org/" target="_blank">Vue.js 官網</a>。'
+                }
+            }
+
+        })
+        app.mount('#app')
+        // 特殊符號對照表
+        // https://www.toptal.com/designers/htmlarrows/symbols
+    </script>
+</body>
+
+</html>

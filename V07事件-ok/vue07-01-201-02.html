@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-HANT-TW">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vue.js的範本檔</title>
+  </head>
+
+  <body>
+    <!-- Vue實例的掛載點 -->
+    <div id="app">
+      <!-- 一、@click上層元素事件 -->
+      <div @click="upperElement">
+        <!-- 二、下層元素事件 (使用.stop阻止事件冒泡) -->
+        <button @click="lowerElement">事件修飾符號</button>
+        <button @click.stop="lowerElement">事件修飾符號.stop</button>
+        <!-- 三、下層元素事件 (使用event變數) -->
+        <button @click="lowerElementA($event)">事件修飾符號event變數</button>
+      </div>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- Vue實例的程式碼 -->
+    <script>
+      const app = Vue.createApp({
+        methods: {
+          // 二、下層元素事件 (使用.stop阻止事件冒泡)
+          lowerElement() {
+            alert("下層元素事件被觸發");
+          },
+          upperElement() {
+            alert("上層元素事件被觸發");
+          },
+          // 三、下層元素事件 (使用event變數)
+          lowerElementA(e) {
+            alert("下層元素事件被觸發，event物件：" + e);
+            event.stopPropagation();
+          }
+        },
+      });
+      app.mount("#app");
+    </script>
+  </body>
+</html>

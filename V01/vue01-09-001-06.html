@@ -11,6 +11,31 @@
     <div id="app">
         <input type='text' v-model='message'>
     </div>
+
+    <!-- DOM 說明 -->
+    <hr>
+    <h2>什麼是 DOM？</h2>
+    <p>DOM（Document Object Model，文件物件模型）是瀏覽器把 HTML 解析成的「樹狀物件結構」，每個標籤都是一個節點，JavaScript 可以透過它讀取與修改網頁內容。</p>
+    <pre>
+document
+ └─ html
+     ├─ head
+     │   └─ title
+     └─ body
+         └─ div#app
+             └─ input
+    </pre>
+
+    <h3>DOM 與 Vue 生命週期的關係</h3>
+    <ul>
+        <li><b>beforeCreate / created / beforeMount</b>：DOM 尚未產生，無法取得 #app 內的元素。</li>
+        <li><b>mounted</b>：Vue 已把畫面渲染成真實 DOM，可使用 this.$el 或 document.querySelector 操作元素。</li>
+        <li><b>beforeUpdate</b>：資料已變更，但 DOM 仍是舊內容。</li>
+        <li><b>updated</b>：DOM 已同步為最新資料。</li>
+    </ul>
+    <p>Vue 不直接頻繁操作真實 DOM，而是先比對「虛擬 DOM」的差異，再只更新有變動的部分，以提升效能。</p>
+    <p>請開啟瀏覽器開發者工具（F12）的 Console，並在上方輸入框打字，觀察各階段的輸出。</p>
+
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <!-- Vue實例的程式碼 -->
@@ -21,21 +46,27 @@
                     message: 'Vue.js漸近式框架！',
                 }
             },
+            // 【建立階段】實例剛初始化，data、methods 尚未設定，此時存取 this.message 為 undefined
             beforeCreate: function () {
                 console.log('1.before created ...')
             },
+            // 【建立階段】data、methods 已就緒但尚未掛載 DOM，適合初始化資料、呼叫 API
             created: function () {
                 console.log('2.created...')
             },
+            // 【掛載階段】模板編譯完成、即將渲染到 #app，此時尚無法操作 DOM
             beforeMount: function () {
                 console.log('3.before mount...')
             },
+            // 【掛載階段】DOM 已渲染完成，可操作 DOM、初始化第三方套件
             mounted: function () {
                 console.log('4.mounted....message is', this.message)
             },
+            // 【更新階段】資料已改變、畫面尚未更新（每次輸入框變動都會觸發），可取得更新前的狀態
             beforeUpdate: function () {
                 console.log('5.before update...message is', this.message)
             },
+            // 【更新階段】虛擬 DOM 重新渲染並套用到畫面後觸發，可取得更新後的 DOM
             updated: function () {
                 console.log('6.updated....message is', this.message)
             }

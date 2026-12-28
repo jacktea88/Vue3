@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-HANT-TW">
+
+<head>
+    <meta charset="utf-8">
+    <title>Vue.js的範本檔</title>
+</head>
+
+<body>
+    <!-- Vue實例的掛載點 -->
+    <div id="app">
+        <!-- 第一種在模板中{{ 做計算 }} -->
+        <!-- {{ numbers * 2 }} 錯誤的方式，因為 numbers 是陣列，無法直接乘以 2 -->
+        {{ numbers.map(x => x * 2) }}
+        {{ number * 2 }}
+        <!-- 第二種在模板中呼叫方法來計算 -->
+        {{ compute() }}
+        <!-- 1-2-5 不顯示{{}}的內容，使用 v-pre 指令來告訴 Vue 不要解析這段內容 -->
+        <p>使用鬍子語法numbers: {{ numbers }}的結果</p>
+        <p>不顯示鬍子語法<span v-pre>{{ numbers }}</span>的結果</p>
+
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- Vue實例的程式碼 -->
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    numbers: [1, 4, 9, 16],
+                    number: 5
+                }
+            },
+            methods: {
+                compute() {
+                    return this.numbers.map(x => x * 2)
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+
+</html>

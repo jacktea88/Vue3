@@ -24,22 +24,22 @@ background-repeat:no-repeat">
     border: 1px solid rgba(209, 213, 219, 0.3);">
             <div class="lc-block">
                 <div editable="rich">
-                    <h2 class="fw-bolder display-3">{{ jumbotron}}</h2>
+                    <h2 class="fw-bolder display-3">{{ content.jumbotron }}</h2>
                 </div>
             </div>
             <div class="lc-block col-md-8">
                 <div editable="rich">
-                    <p class="lead">{{ text }}
+                    <p class="lead">{{ content.text }}
                     </p>
                 </div>
             </div>
             <div class="lc-block">
                 
-                <a class="btn btn-dark" href="#" role="button">{{ button_title}}</a>
+                <a class="btn btn-dark" href="#" role="button">{{ content.button_title }}</a>
                 <!-- <a class="btn btn-dark" href="#" role="button"><img src="tip.png" alt=""></a> -->
                 <a class="btn btn-dark" href="#" role="button">
                     <!-- 三、用v-bind綁定圖片檔案位置 -->
-                    <img v-bind:src="pic" alt="tip">
+                    <img v-bind:src="content.pic" alt="tip">
                 </a>
             </div>
         </div>
@@ -52,19 +52,19 @@ background-repeat:no-repeat">
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <!-- 一、Vue實例的程式碼一 -->
-    <script>
+    <!-- <script>
         const app = Vue.createApp({
             data() {
                 return {
                     jumbotron: "Vue.js 3 教學",
                     text: "Vue (發音為 /vjuː/，類似 view) 是一款用於構建使用者介面的 JavaScript 框架。它基於標準 HTML、CSS 和 JavaScript 構建，並提供了一套聲明式的、元件化的程式設計模型，説明你高效地開發使用者介面。無論是簡單還是複雜的介面，Vue 都可以勝任。",
                     button_title: "開始學習",
-                    pic: "tip.png"
+                    pic: "images/tip.png"
                 }
             }
         })
         app.mount('#app')
-    </script>
+    </script> -->
 
     <!-- 二、Vue實例的程式碼二 -->
     <!-- <script>
@@ -72,7 +72,7 @@ background-repeat:no-repeat">
             jumbotron: "Vue.js 3 教學",
             text: "Vue (發音為 /vjuː/，類似 view) 是一款用於構建使用者介面的 JavaScript 框架。它基於標準 HTML、CSS 和 JavaScript 構建，並提供了一套聲明式的、元件化的程式設計模型，説明你高效地開發使用者介面。無論是簡單還是複雜的介面，Vue 都可以勝任。",
             button_title: "開始學習",
-            pic: "tip.png"
+            pic: "images/tip.png"
         }
         const app = Vue.createApp({
             data() {
@@ -81,6 +81,32 @@ background-repeat:no-repeat">
         })
         app.mount('#app')
     </script> -->
+
+    <!-- 三、多個 data 屬性的寫法 content{} content1{}-->
+    <script>
+        let content = {
+            jumbotron: "Vue.js 3 教學",
+            text: "Vue (發音為 /vjuː/，類似 view) 是一款用於構建使用者介面的 JavaScript 框架。它基於標準 HTML、CSS 和 JavaScript 構建，並提供了一套聲明式的、元件化的程式設計模型，説明你高效地開發使用者介面。無論是簡單還是複雜的介面，Vue 都可以勝任。",
+            button_title: "開始學習",
+            pic: "images/tip.png"
+        }
+        let content1 = {
+            jumbotron: "進階 Vue.js 3 教學",
+            text: "這是進階內容，介紹更多 Vue.js 3 的特性和用法。",
+            button_title: "深入學習",
+            pic: "images/tip.png"
+        }
+        const app = Vue.createApp({
+            data() {
+                return {
+                    content,
+                    content1
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+
 
 </body>
 

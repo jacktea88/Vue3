@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup</title>
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+    </style>
+</head>
+<body>
+    <div id="Application"> 
+        <com name="元件名稱"></com>    
+    </div>
+    <script>   
+        const App = Vue.createApp({})
+        App.component("com",{
+            setup (props, context) {
+                let data = "setup 的資料";
+                Vue.onMounted(()=>{
+                    console.log("setup 定義的 mounted")
+                })
+                return () => Vue.h('div', [data])
+            },
+            props: {
+                name: String,
+            },
+            mounted() {
+                console.log("元件內定義的 mounted")
+            }
+            // template:`
+            //     <div>{{data}}</div>
+            // `
+        })
+        App.mount("#Application") 
+    </script>
+</body>
+</html>

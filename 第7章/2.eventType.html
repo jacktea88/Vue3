@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>事件類型</title>
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="Application">
+       <div @click.left="click">單擊事件</div>
+       <div @dblclick="dblclick">雙擊事件</div>
+       <input @focus="focus" @blur="blur" @change="change" @select="select"></input>
+       <div @mousedown.ctrl.exact="mousedown">滑鼠按下</div>
+       <div @mouseup="mouseup">滑鼠抬起</div>
+       <div @mousemove="mousemove">滑鼠移動</div>
+       <div @mouseout="mouseout" @mouseover="mouseover">滑鼠移入移出</div>
+       <input @keydown="keydown" @keyup.alt.enter="keyup"></input>
+    </div>
+    <script>
+        const App = {
+            methods: {
+                click(){
+                    console.log("單擊事件");
+                },
+                dblclick(){
+                    console.log("雙擊事件");
+                },
+                focus(){
+                    console.log("取得焦點")
+                },
+                blur(){
+                    console.log("失去焦點")
+                },
+                change(){
+                    console.log("內容改變")
+                },
+                select(){
+                    console.log("文字選取")
+                },
+                mousedown(){
+                    console.log("滑鼠按鍵按下")
+                },
+                mouseup(){
+                    console.log("滑鼠按鍵抬起")
+                },
+                mousemove(){
+                    console.log("滑鼠移動")
+                },
+                mouseout(){
+                    console.log("滑鼠移出")
+                },
+                mouseover(){
+                    console.log("滑鼠移入")
+                },
+                keydown(){
+                    console.log("鍵盤按鍵按下")
+                },
+                keyup(event){
+                    console.log("鍵盤按鍵抬起")
+                    if (event.key == 'Enter') {
+                        console.log("Enter 鍵被點擊")
+                    }
+                }
+            }
+        }
+        Vue.createApp(App).mount("#Application") 
+    </script>
+</body>
+</html>

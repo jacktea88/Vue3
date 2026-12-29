@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 元件生命週期</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="Application">
+        <sub-com>
+            {{content}}
+        </sub-com>
+    </div>
+    <script>
+        const App = Vue.createApp({})
+        App.config.errorHandler = (err, vm, info) => {
+            // 捕獲執行中產生的例外
+            // err 參數是錯誤物件，info 為具體的錯誤資訊
+        }
+        App.config.warnHandler = (msg, vm, trace) => {
+            // 捕獲執行中產生的警告
+            // msg 是警告訊息，trace 是元件的關係回溯
+        }
+        // 設定全域資料
+        App.config.globalProperties = {
+            version:"1.0.0"
+        }
+        const sub = {
+            directives: {
+                // 元件內部的自訂指令
+                getfocus:{
+                    mounted(el) {
+                        el.focus()
+                    }
+                }
+            },
+            mounted () {
+                // 在任意元件的任意地方都可以透過 this 直接存取全域資料
+                console.log(this.version)
+            }
+        }
+        App.component("sub-com", sub)
+        App.mount("#Application") 
+    </script>
+</body>
+</html>

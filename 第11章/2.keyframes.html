@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>關鍵影格動畫</title>
+</head>
+<body>
+    <style>
+        @keyframes animation1 {
+            0% {
+                background-color: red;
+                width: 100px;
+                height: 100px;
+            }
+            25% {
+                background-color: orchid;
+                width: 200px;
+                height: 200px;
+            }
+            75% {
+                background-color: green;
+                width: 150px;
+                height: 150px;
+            }
+            100% {
+                background-color: blue;
+                width: 200px;
+                height: 200px;
+            }
+        }
+        .demo {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+
+            
+        }
+        .demo-ani {
+            /* 設定關鍵影格動畫名稱 */
+            animation-name: animation1;
+            /* 設定動畫時長 */
+            animation-duration: 3s;
+            /* 設定動畫播放方式：漸入漸出 */
+            animation-timing-function: ease-in-out;
+            /* 設定動畫播放的方向 */
+            animation-direction: alternate;
+            /* 設定動畫播放的次數 */
+            animation-iteration-count: infinite;
+            /* 設定動畫的播放狀態 */
+            animation-play-state: running;
+            /* 設定播放動畫的延遲時間 */
+            animation-delay: 1s;
+            /* 設定動畫播放結束後套用到元素的樣式 */
+            animation-fill-mode:forwards;
+            width: 200px;
+            height: 200px;
+            background-color: blue;
+        }
+    </style>
+    <div id="Application">  
+        <div :class="cls" @click="run">
+
+        </div>   
+    </div>
+    <script>
+        const App = Vue.createApp({
+            data(){
+                return {
+                    cls:"demo"
+                }
+            },
+            methods: {
+                run() {
+                    if (this.cls == "demo") {
+                        this.cls = "demo-ani"
+                    } else {
+                        this.cls = "demo"
+                    }
+                }
+            }
+        })
+        App.mount("#Application") 
+    </script>
+</body>
+</html>

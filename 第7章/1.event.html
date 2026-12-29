@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>事件綁定</title>
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="Application">
+       <div>點擊次數:{{count}}</div>
+       <button @click="click(2), log($event)">點擊</button>
+       <div @click.stop="click1" style="border:solid red">
+            外層
+           <div @click.stop="click2" style="border:solid red">
+               中層
+               <div @click.stop.once="click3" style="border:solid red">
+                   點擊
+               </div>
+           </div>
+       </div>
+    </div>
+    <script>
+        const App = {
+            data() {
+               return {
+                   count:0
+               }
+            },
+            methods: {
+                click(step) { 
+                    this.count += step
+                },
+                log(event) {
+                    console.log(event)
+                },
+                click1() {
+                    console.log("外層")
+                },
+                click2() {
+                    console.log("中層")
+                },
+                click3() {
+                    console.log("內層")
+                }
+            }
+        }
+        Vue.createApp(App).mount("#Application") 
+    </script>
+</body>
+</html>

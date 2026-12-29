@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElementUI</title>
+    <!-- 引入 Vue -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- 圖示庫 -->
+     <script src="https://unpkg.com/@element-plus/icons-vue"></script>
+    <!-- 引入樣式 -->
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css" />
+    <!-- 引入元件庫 -->
+    <script src="https://unpkg.com/element-plus"></script>
+     
+</head>
+<body>
+    <div id="Application" style="text-align: center;">
+        <div style="margin: 40px;"><el-tag>這裡是範本的內容:{{count}}次點擊</el-tag></div>
+        <div><el-button v-on:click="clickButton">按鈕</el-button></div>
+        <el-button type="primary" icon="Share"></el-button>
+        <el-button type="primary" icon="Delete"></el-button>
+        <el-button type="primary" icon="Search">圖示在前</el-button>
+        <el-button type="primary">圖示在後Upload<el-icon class="el-icon--right"><Upload /></el-icon></el-button>
+
+
+        <el-input v-model="value" type="text">
+          <template #prepend>Http://</template>
+          <template #append>.com</template>
+        </el-input>
+    </div>
+    <script>
+        const App = {
+            data() {
+                return {
+                    count:0,
+                    value:""
+                }
+            },
+            methods: {
+                clickButton() {
+                    this.count = this.count + 1
+                }
+            }
+        }
+        let instance = Vue.createApp(App)
+        instance.use(ElementPlus)
+        for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+            instance.component(key, component)
+        }
+        instance.mount("#Application") 
+    </script>
+</body>
+</html>
+
+

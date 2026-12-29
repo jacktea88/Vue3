@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 元件自訂指令</title>
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="Application">
+        <input v-getfocus:custom="{a:1, b:2}" />
+    </div>
+    <script>
+        const App = Vue.createApp({})
+        App.directive('getfocus', {
+            // 當被綁定此指令的元素被掛載時呼叫
+            mounted (element, param) {
+                console.log(param.value)
+                // 將列印 參數:custom
+                console.log("參數:" + param.arg) 
+            }
+        })
+        App.mount("#Application") 
+    </script>
+</body>
+</html>

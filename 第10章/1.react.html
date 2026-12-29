@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>響應式變數</title>
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+    </style>
+</head>
+<body>
+    <script>
+        // 資料物件
+        let a = {
+            value:1
+        };
+        let b = {
+            value:2
+        };
+        // 定義觸發器，用來重新整理資料
+        let trigger = null;
+        // 資料變數的處理器，當資料發生變化時，呼叫觸發器重新整理
+        handleA = {
+            set(target, key, value) {
+                target[key] = value
+                if (trigger) {
+                    trigger()
+                }
+            }
+        }
+        handleB = {
+            set(target, key, value) {
+                target[key] = value
+                if (trigger) {
+                    trigger()
+                }
+            }
+        }
+        // 進行物件的代理包裝
+        let pa = new Proxy(a, handleA)
+        let pb = new Proxy(b, handleB)
+        let sum = 0;
+        // 實作觸發器邏輯
+        trigger = () => {
+            sum = pa.value + pb.value;
+        };
+        trigger();
+        console.log(sum);
+        pa.value = 3;
+        pb.value = 4;
+        console.log(sum);
+    </script>
+</body>
+</html>

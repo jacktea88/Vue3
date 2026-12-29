@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 動態元件</title>
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="Application">
+        <input type="radio" value="page1" v-model="page"/>頁面1
+        <input type="radio" value="page2" v-model="page"/>頁面2
+        <component :is="page"></component>
+    </div>
+    <script>
+        const App = Vue.createApp({
+            data(){
+                return {
+                    page:"page1"
+                }
+            }
+        })
+        const page1 = {
+            template:`<div style="color:red">
+                    頁面元件1
+                </div>`
+        }
+        const page2 = {
+            template:`<div style="color:blue">
+                    頁面元件2
+                </div>`
+        }
+        App.component("page1", page1)
+        App.component("page2", page2)
+        App.mount("#Application") 
+    </script>
+</body>
+</html>

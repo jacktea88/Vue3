@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圓球遊戲</title>
+        <!-- 需要注意，CDN 位址可能會變化 -->
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            position: relative;
+            margin: 0 auto;
+            width: 440px;
+            height: 440px;
+            background-color: blanchedalmond;
+        }
+        .ball {
+            position:absolute;
+            width: 30px;
+            height: 30px;
+            left:0px;
+            top:0px;
+            background-color:orange;
+            border-radius: 30px;
+        }
+        .board {
+            position:absolute;
+            left: 0;
+            bottom: 0;
+            height: 10px;
+            width: 80px;
+            border-radius: 5px;
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <div id="Application">
+        <!-- 遊戲區域 -->
+        <div class="container">
+            <!-- 底部擋板 -->
+            <div class="board" :style="{left: boardX + 'px'}"></div>
+            <!-- 彈球 -->
+            <div class="ball" :style="{left: ballX+'px', top: ballY+'px'}"></div>
+            <!-- 遊戲結束提示 -->
+            <h1 v-if="fail" style="text-align: center;">遊戲失敗</h1>
+        </div>
+    </div>
+    <script>
+        const App = {
+            data() {
+               return {
+                    // 控制擋板位置
+                    boardX:0,
+                    // 控制彈球位置
+                    ballX:0,
+                    ballY:0,
+                    // 控制彈球移動速度
+                    rateX:0.1,
+                    rateY:0.1,
+                    // 控制結束遊戲提示的顯示
+                    fail:false
+               }
+            },
+            // 元件生命週期函式，元件載入時會呼叫
+            mounted() {
+                // 新增鍵盤事件
+                this.enterKeyup();
+                // 隨機彈球的運動速度和方向
+                this.rateX = (Math.random() + 0.1)
+                this.rateY = (Math.random() + 0.1)
+                // 開啟計時器，控制彈球移動
+                this.timer = setInterval(()=>{
+                    // 到達右側邊緣進行反彈
+                    if (this.ballX + this.rateX  >= 440 - 30) {
+                        this.rateX *= -1
+                    }
+                    // 到達左側邊緣進行反彈
+                    if (this.ballX + this.rateX <= 0) {
+                        this.rateX *= -1
+                    }
+                    // 到達上側邊緣進行反彈
+                    if (this.ballY + this.rateY <= 0) {
+                        this.rateY *= -1
+                    }
+                    this.ballX += this.rateX
+                    this.ballY += this.rateY
+                    // 失敗判定
+                    if (this.ballY >= 440 - 30 - 10) {
+                        // 擋板接住了彈球，進行反彈
+                        if (this.boardX <= this.ballX + 30 && this.boardX + 80 >= this.ballX) {
+                            this.rateY *= -1
+                        } else {
+                        // 沒有接住彈球，遊戲結束
+                            clearInterval(this.timer)
+                            this.fail = true
+                        }
+                    }
+                },2)
+            },
+            methods: {
+                // 控制擋板移動
+                keydown(event){
+                    if (event.key == "ArrowLeft") {
+                        if (this.boardX  > 10) {
+                            this.boardX -= 20
+                        } 
+                    } else if (event.key == "ArrowRight") {
+                        if (this.boardX  < 440 - 80) {
+                            this.boardX += 20
+                        } 
+                    }
+                },
+                enterKeyup() {
+                    document.addEventListener("keydown", this.keydown);
+                }
+            }
+        }
+        Vue.createApp(App).mount("#Application") 
+    </script>
+</body>
+</html>

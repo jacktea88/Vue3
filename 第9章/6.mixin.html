@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 元件 Mixin</title>
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="Application">
+        <my-com></my-com>
+        <my-com1 title="元件1"></my-com1>
+        <my-com2 title="元件2"></my-com2>
+        <my-com3 title="元件3"></my-com3>
+    </div>
+    <script>
+        const App = Vue.createApp({})
+        App.mixin({
+            props:["title"],
+            data() {
+                return {
+                    a:"a",
+                    b:"b",
+                    c:"c"
+                }
+            },
+            mounted () {
+                console.log("Mixin 物件 mounted")
+            }
+        })
+        const com = {
+            data(){
+                return {
+                    c:"C"
+                }
+            },
+            // 元件被建立後會呼叫，用來測試混入的資料情況
+            created() {
+                // a、b、c、d 都存在
+                console.log(this.$data)
+            },
+            mounted () {
+                console.log("元件本身 mounted")
+            }
+        }
+        const com1 = {
+            template:`
+                <div style="border:red solid 2px;">
+                    {{title}}
+                </div>
+            `
+        }
+        const com2 = {
+            template:`
+                <div style="border:blue solid 2px;">
+                    {{title}}
+                </div>
+            `
+        }
+        const com3 = {
+            template:`
+                <div style="border:green solid 2px;">
+                    {{title}}
+                </div>
+            `
+        }
+        App.component("my-com1", com1)
+        App.component("my-com2", com2)
+        App.component("my-com3", com3)
+        App.component("my-com", com)
+        App.mount("#Application") 
+    </script>
+</body>
+</html>

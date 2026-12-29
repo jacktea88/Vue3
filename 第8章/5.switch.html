@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 開關元件</title>
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="Application">
+        <my-switch @switch-change="change1" switch-style="mini" background-color="green" border-color="green" color="blue"></my-switch>
+        <div>開關狀態:{{state1}}</div>
+        <br/>
+        <my-switch @switch-change="change2" switch-style="normal" background-color="blue" border-color="blue" color="red"></my-switch>
+        <div>開關狀態:{{state2}}</div>
+    </div>
+    <script>
+        const App = Vue.createApp({
+            data(){
+                return {
+                    state1:"關",
+                    state2:"關"
+                }
+            },
+            methods:{
+                change1(isOpen){
+                    this.state1 = isOpen ? "開" : "關"
+                },
+                change2(isOpen){
+                    this.state2 = isOpen ? "開" : "關"
+                },
+            }
+        })
+
+        const switchComponent = {
+            // 定義的外部屬性
+            props:["switchStyle", "borderColor", "backgroundColor", "color"],
+            // 內部屬性，控制開關狀態
+            data() {
+                return {
+                    isOpen:false,
+                    left:'0px'
+                }
+            },
+            // 透過計算屬性來設定 CSS 樣式
+            computed: {
+                cssStyleBG:{
+                    get() {
+                        if (this.switchStyle == "mini") {
+                            return `position: relative; border-color: ${this.borderColor}; border-width: 2px; border-style: solid;width:55px; height: 30px;border-radius: 30px; background-color: ${this.isOpen ? this.backgroundColor:'white'};`
+                        } else {
+                            return `position: relative; border-color: ${this.borderColor}; border-width: 2px; border-style: solid;width:55px; height: 30px;border-radius: 10px; background-color: ${this.isOpen ? this.backgroundColor:'white'};`
+                        }
+                    }
+                },
+                cssStyleBtn:{
+                    get() {
+                        if (this.switchStyle == "mini") {
+                            return `position: absolute; width: 30px; height: 30px; left:${this.left}; border-radius: 50%; background-color: ${this.color};`
+                        } else {
+                            return `position: absolute; width: 30px; height: 30px; left:${this.left}; border-radius: 8px; background-color: ${this.color};`
+                        }
+                    }
+                }
+            },
+            // 元件狀態切換方法
+            methods: {
+                click() {
+                    this.isOpen = !this.isOpen
+                    this.left = this.isOpen ? '25px' : '0px'
+                    this.$emit('switchChange', this.isOpen)
+                }
+            },
+            template:`
+                <div :style="cssStyleBG" @click="click">
+                    <div :style="cssStyleBtn"></div>
+                </div>
+            `
+        }
+        App.component("my-switch", switchComponent)
+        App.mount("#Application") 
+    </script>
+</body>
+</html>

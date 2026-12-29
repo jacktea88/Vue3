@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>響應式物件</title>
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+    </style>
+</head>
+<body>
+    <div id="Application">     
+    </div>
+    <script>   
+        const App = Vue.createApp({
+            setup () {
+                let myObject = Vue.reactive({
+                    value:0
+                })
+                let { value } = Vue.toRefs(myObject)
+                function click() {
+                    value.value += 1
+                    console.log(value.value)
+                }
+                return {
+                    value,
+                    click
+                }
+            },
+            template:`
+                <h1>測試資料：{{value}}</h1>
+                <button @click="click">點擊</button>
+            `
+        })
+        App.mount("#Application") 
+    </script>
+</body>
+</html>

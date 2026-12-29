@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 元件生命週期</title>
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="Application">
+        <sub-com v-if="show">
+            {{content}}
+        </sub-com>
+        <button @click="changeShow">測試</button>
+    </div>
+    <script>
+        const sub = {
+            beforeCreate () {
+                console.log("元件即將建立前")
+            },
+            created () {
+                console.log("元件建立完成")
+            },
+            beforeMount () {
+                console.log("元件被即將掛載前")
+            },
+            mounted () {
+                console.log("元件掛載完成")
+            },
+            beforeUpdate () {
+                console.log("元件即將更新前")
+            },
+            updated () {
+                console.log("元件更新完成")
+            },
+            activated () {
+                console.log("被快取的元件啟用時呼叫")
+            },
+            deactivated () {
+                console.log("被快取的元件停用時呼叫")
+            },
+            beforeUnmount() {
+                console.log("元件即將被卸載前呼叫")
+            },
+            unmounted() {
+                console.log("元件被卸載後呼叫")
+            },
+            errorCaptured(error, instance, info) {
+                console.log("捕獲到來自子元件的例外時呼叫")
+            },
+            renderTracked(event) {
+                console.log("虛擬 DOM 重新渲染時呼叫")
+            },
+            renderTriggered(event) {
+                console.log("虛擬 DOM 被觸發渲染時呼叫")
+            },
+            template:`
+                <div>
+                    <slot></slot>
+                </div>
+            `
+        }
+        const App = Vue.createApp({
+            data(){
+                return {
+                    show:true,
+                    content:0
+                }
+            },
+            methods: {
+                changeShow(){
+                    // this.show = !this.show
+                    this.content += 1
+                }
+            }
+        })
+        App.component("sub-com", sub)
+        App.mount("#Application") 
+    </script>
+</body>
+</html>

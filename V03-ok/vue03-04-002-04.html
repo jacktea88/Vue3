@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Vue.js的範本檔</title>
+    <title>compute應用：購物車範例</title>
 </head>
 
 <body>
@@ -14,10 +14,11 @@
             <input type="checkbox" id="vehicle1" name="vehicle1"
             v-model="ipad" :true-value="40755" :false-value="0">
             <label for="vehicle1">2022 Apple iPad Pro 12.9吋 128G LTE 太空灰 (MP1X3TA/A)，新臺幣 40,755 元</label><br>
-            <input type="checkbox" id="vehicle2" name="vehicle2" v-model="keyboard" :true-value="11690"
-                :false-value="0">
+            <input type="checkbox" id="vehicle2" name="vehicle2" 
+            v-model="keyboard" :true-value="11690" :false-value="0">
             <label for="vehicle2">巧控鍵盤，新臺幣 11,690 元</label><br>
-            <input type="checkbox" id="vehicle3" name="vehicle3" v-model="cover" :true-value="6890" :false-value="0">
+            <input type="checkbox" id="vehicle3" name="vehicle3" 
+            v-model="cover" :true-value="6890" :false-value="0">
             <label for="vehicle3">鍵盤式聰穎雙面夾，新臺幣 6,890 元</label><br><br>
             <!-- 二、加入{{ products }}{{ total }}顯示選擇商品數量與總價的區塊 -->
             <p>您共選擇了 {{ products }} 件商品</p>
@@ -67,5 +68,10 @@
         app.mount('#app')
     </script>
 </body>
-
+<!-- 正規表示式 /\B(?=(\d{3})+(?!\d))/g:
+\B:非單字邊界,即兩個數字之間的位置,所以不會在字串開頭加逗號。
+(?=...):正向先行斷言,只檢查後面是否符合條件,不消耗字元,所以替換的是「位置」而不是文字。
+(\d{3})+:後面接著一組或多組連續 3 個數字。
+(?!\d):這些數字之後不能再有數字,確保是從字串尾端開始每 3 位一組計算。
+g:全域替換,所有符合的位置都處理。 -->
 </html>

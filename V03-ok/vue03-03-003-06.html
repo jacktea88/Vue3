@@ -38,7 +38,7 @@
         </div>
         <!-- 四、篩選結果用card顯示，每列四欄，寬度3 -->
         <div class="row" v-for="posts in results">
-            <div class="col-3" v-for="post in posts">
+            <div class="col" v-for="post in posts">
                 <div class="card">
                     <div class="card-header">
                         {{ post.title }}

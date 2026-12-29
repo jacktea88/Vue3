@@ -127,7 +127,7 @@
             //         for (i = 0, j = 0; i < posts.length; i += chunk, j++) {
             //             // i 是當前分組的起始索引,每次增加 chunk 的值 (4)
             //             chunkedArray[j] = posts.slice(i, i + chunk);
-            //             // posts.slice(i, i + chunk) 取出從索引 i 開始、最多 4 筆的文章。slice() 的結束位置不包含在內
+            //             // 說明posts.slice(i, i + chunk) 取出從索引 i 開始、最多 4 筆的文章。slice() 的結束位置不包含在內
             //             // 例如有 7 篇符合分類的文章時:
             //             //     i = 0,j = 0:slice(0, 4) 取得前 4 篇。
             //             //     i = 4,j = 1:slice(4, 8) 只剩 3 篇可取,結果是後 3 篇。
@@ -138,8 +138,9 @@
             computed: {
                 // 八、使用computed屬性計算分組後的文章，方式和上面的 getPostsByCategory() 類似，
                 // 但不需要手動更新 results，Vue 會自動計算並更新畫面。
-                // Vue 會依名稱把模板中的 results 對應到 computed 中同名的屬性，所以兩邊名稱必須一致。
+                // Vue 會依名稱把模板v-for="posts in results"中的 results 對應到 computed 中同名的屬性results()，所以兩邊名稱必須一致。
                 results() {
+                    //直接搬getPostsByCategory(section)的邏輯到computed屬性中
                     let posts = this.posts
                         .slice()
                         .filter(post => post.category === this.section)

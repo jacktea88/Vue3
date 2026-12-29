@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 元件插槽</title>
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="Application">
+        <my-container2>
+            <template #header>
+                <h1>這裡是頭部元素</h1>
+            </template>
+        
+            <template #main>
+                <p>內容部分</p>
+                <p>內容部分</p>
+            </template>
+        
+            <template #footer>
+                <p>這裡是尾部元素</p>
+            </template>
+        </my-container2>
+    </div>
+    <script>
+        const App = Vue.createApp({
+        })
+        const container2Component = {
+            template:`<div>
+                    <slot name="header"></slot>
+                    <hr/>
+                    <slot name="main"></slot>
+                    <hr/>
+                    <slot name="footer"></slot>
+                </div>`
+        }
+        App.component("my-container2", container2Component)
+        const containerComponent = {
+            template:`<div style="border-style:solid;border-color:red; border-width:10px">
+                    <slot>插槽的預設內容</slot>
+                </div>`
+        }
+        App.component("my-container", containerComponent)
+        App.mount("#Application") 
+    </script>
+</body>
+</html>

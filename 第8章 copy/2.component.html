@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 元件</title>
+    <!-- 需要注意，CDN 位址可能會變化 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <!--
+    v-model 雙向綁定資料流向與順序：
+
+    [向下] 父 -> 子 (props)
+      1. 父元件 data: inputText
+      2. v-model 展開為 :modelValue="inputText"
+      3. 子元件 props 接收 modelValue
+      4. 子元件 <input :value="modelValue"> 顯示在畫面
+
+    [向上] 子 -> 父 (emit)
+      5. 使用者在 <input> 輸入文字，觸發 @input
+      6. 子元件 action(event) 執行
+      7. this.$emit('update:modelValue', event.target.value) 發出事件
+      8. v-model 展開的 @update:modelValue 接收新值，更新父元件 inputText
+      9. inputText 改變 -> {{inputText}} 重新渲染，並回到步驟 2 再傳給子元件
+
+    流程圖：
+
+      父元件 inputText <------------------------------+
+         |                                            |
+         | (2) :modelValue                            | (8) @update:modelValue
+         v                                            |
+      子元件 props.modelValue                         |
+         |                                            |
+         | (4) :value 顯示                            |
+         v                                            |
+      <input> --(5) 使用者輸入->->-> action(event) --(7) $emit
+
+    「清空」按鈕：直接把父元件 inputText 設為 ''，
+    之後只走向下流程 (2)->(4)，輸入框隨之清空。
+    -->
+    <div id="Application">
+        <!-- v-model 等同 :modelValue="inputText" + @update:modelValue="inputText = $event" -->
+        <my-input v-model="inputText"></my-input>
+        <!-- 顯示父元件資料，用來觀察子元件回傳的值 -->
+        <div>{{inputText}}</div>
+        <!-- 直接改父元件資料，會經 modelValue 向下同步到輸入框 -->
+        <button @click="this.inputText = ''">清空</button>
+    </div>
+    <script>
+        const App = Vue.createApp({
+            data(){
+                return {
+                    // 資料的唯一來源 (single source of truth)
+                    inputText:""
+                }
+            },
+        })
+        const inputComponent = {
+            // 接收 v-model 從父元件傳下來的值 (props 為單向，子元件不可直接修改)
+            props:["modelValue"],
+            methods:{
+                action(event){
+                    // 通知父元件：輸入值已改變，由父元件負責更新資料
+                    this.$emit('update:modelValue', event.target.value)  
+                }
+            },
+            // :value 顯示父元件的值 (向下)；@input 輸入時呼叫 action (向上)
+            template:`<div><span>輸入框：</span><input :value="modelValue" @input="action"/></div>`
+        }
+        App.component("my-input", inputComponent)
+        App.mount("#Application") 
+    </script>
+</body>
+</html>

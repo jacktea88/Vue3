@@ -10,6 +10,11 @@
     <!-- Vue實例的掛載點 -->
     <div id="app">
         <ul>
+            <!-- 零、先不用for可顯示sections內每個內容 -->
+            <li>{{ sections[0] }}</li>
+            <li>{{ sections[1] }}</li>
+            <li>{{ sections[2] }}</li>
+            
             <!-- 一、 只用 v-for 迭代 sections -->
             <li v-for="section in sections">
                 {{ section }}
@@ -20,8 +25,11 @@
             </li>
             <!-- 三、 用 v-for 迭代 sections 並取得索引，並加上 key -->
             <!-- :key="index" 是給 Vue 內部判斷節點身分用的,不會顯示在畫面上,所以不需要也無法在模板中讀取。 -->
+            <!-- :key 不是變數。 :key="index" 只是 v-bind:key,是給 Vue 內部辨識節點用的特殊屬性,不會產生可在模板讀取的 key。要取得該值,請用 index。 -->
+            <!-- {{ key }} {{ sections[key] }} -->
             <li v-for="(section, index) in sections" :key="index">
-                {{ index }} - {{ section }}
+                {{ index }} - {{ section }} - {{ sections[index] }}
+                
             </li>
 
         </ul>
